@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { useAuth, ROLES } from '../context/AuthContext';
 
 const NAV_ITEMS = [
@@ -14,7 +14,6 @@ const NAV_ITEMS = [
 
 export default function Sidebar({ collapsed, onToggle }) {
   const { user, logout } = useAuth();
-  const location = useLocation();
 
   const visibleItems = NAV_ITEMS.filter(item => {
     if (item.roles === 'all') return true;
